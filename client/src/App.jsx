@@ -3,7 +3,7 @@ import { Activity, ArrowRight, AudioLines, ChevronDown, CircleHelp, Disc3, Headp
 import { moods, tracks } from './data/tracks';
 
 const navItems = [{ label: 'Mehfil', icon: Home }, { label: 'Explore', icon: Search }, { label: 'Your Library', icon: Library }, { label: 'Your playlists', icon: ListMusic }];
-const categories = ['Sab kuch', 'Hindi', 'Bhojpuri', '80s', '90s', '2000s', 'Latest'];
+const categories = ['Sab kuch', 'Hindi', 'Bhojpuri', 'Punjabi', 'English', '80s', '90s', '2000s', 'Latest', 'Sad', 'Romantic', 'Devotional'];
 
 function App() {
   const [activeNav, setActiveNav] = useState('Mehfil');
@@ -17,7 +17,8 @@ function App() {
 
   const visibleTracks = useMemo(() => tracks.filter(t => {
     const matchesQuery = (t.title + t.artist + t.language + t.era + t.mood).toLowerCase().includes(query.toLowerCase());
-    const matchesCategory = activeCategory === 'Sab kuch' || t.language === activeCategory || t.era.toLowerCase().includes(activeCategory.toLowerCase());
+    const key = activeCategory.toLowerCase();
+    const matchesCategory = activeCategory === 'Sab kuch' || [t.language, t.era, t.mood].some(value => (value || '').toLowerCase().includes(key));
     return matchesQuery && matchesCategory;
   }), [query, activeCategory]);
 
@@ -60,6 +61,16 @@ function App() {
       <div className="content">
         <section className="welcome-row"><div><div className="eyebrow"><span className="live-dot"/> A PLACE FOR EVERY KIND OF FEELING</div><h1>Har mood ki<br/><em>apni mehfil.</em></h1><p className="intro">Kabhi purani yaadon mein, kabhi naye gaanon ke saath.<br className="desktop-break"/> Aaj dil kya sunna chahta hai?</p></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-disc"><Disc3 size={112} strokeWidth={0.8}/><span/></div><div className="hero-tag tag-one">✦ 90s ki yaadein</div><div className="hero-tag tag-two">♫ Bhojpuri beats</div><div className="hero-tag tag-three">♡ Dil se</div></div></section>
 
+        <section className="music-hub">
+          <div className="music-hub-head"><div><span className="eyebrow">TUNE INTO YOUR VIBE</span><h2>Choose your music world</h2><p>Apni pasand ka genre chuno aur mehfil shuru karo.</p></div><span className="hub-live"><i/> NOW PLAYING</span></div>
+          <div className="genre-switcher" aria-label="Choose music genre">{categories.map(c => <button key={c} className={`genre-pill ${activeCategory === c ? 'active' : ''}`} onClick={() => setActiveCategory(c)}>{c === 'Sab kuch' ? '✦ ' : ''}{c}</button>)}</div>
+          <div className="center-player">
+            <div className="center-art">{current ? <img src={current.cover} alt={current.title}/> : <div className="center-art-placeholder"><Disc3 size={76}/><span>♪</span></div>}</div>
+            <div className="center-track-info"><span className="eyebrow">{current ? 'NOW SELECTED' : 'YOUR MUSIC PLAYER'}</span><h3>{current?.title || 'Apni Mehfil Radio'}</h3><p>{current?.artist || 'Choose a song and let the music begin'}</p><div className="center-track-tags"><span>{current?.language || activeCategory}</span><span>{current?.era || 'All moods · All eras'}</span></div></div>
+            <div className="center-player-actions"><button className="center-play-btn" onClick={togglePlay} aria-label={playing ? 'Pause music' : 'Play music'}>{playing ? <Pause size={23} fill="currentColor"/> : <Play size={23} fill="currentColor"/>}</button><span>{playing ? 'PLAYING' : current && !current.audioUrl ? 'PREVIEW ONLY' : 'PRESS PLAY'}</span></div>
+          </div>
+          <div className="hub-footnote">Choose Hindi, Bhojpuri, 80s, 90s, latest hits and more from the genre bar.</div>
+        </section>
         <section className="section mood-section"><div className="section-heading"><div><span className="eyebrow">FOLLOW YOUR FEELING</span><h2>Aaj ka mood kya hai?</h2></div><button className="text-link" onClick={() => setActiveNav('Explore')}>Explore all <ArrowRight size={15}/></button></div><div className="mood-grid">{moods.map(m => <button key={m.name} className={`mood-card ${m.color}`} onClick={() => {setQuery(m.name);setActiveNav('Explore');}}><span className="mood-emoji">{m.emoji}</span><b>{m.name}</b><small>{m.note}</small><ArrowRight className="mood-arrow" size={16}/></button>)}</div></section>
 
         <section className="section"><div className="section-heading"><div><span className="eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Har daur, har zubaan.</h2></div><span className="section-count">{visibleTracks.length} TRACKS</span></div><div className="chip-row">{categories.map(c => <button key={c} className={`chip ${activeCategory === c ? 'selected' : ''}`} onClick={() => setActiveCategory(c)}>{c}</button>)}</div><div className="track-grid">{visibleTracks.map((track, i) => <article className="track-card" key={track.id}><button className="cover-wrap" onClick={() => playTrack(track)}><img src={track.cover} alt="Album artwork" loading="lazy"/><span className="cover-play"><Play size={19} fill="currentColor"/></span></button><div className="track-meta"><div><b>{track.title}</b><span>{track.artist}</span></div><button className={`like-btn ${liked.includes(track.id) ? 'liked' : ''}`} onClick={() => toggleLike(track.id)} aria-label="Like song"><Heart size={17} fill={liked.includes(track.id) ? 'currentColor' : 'none'}/></button></div><div className="track-tags"><span>{track.era}</span><span>{track.language}</span></div></article>)}</div>{visibleTracks.length === 0 && <div className="empty-state">Is mehfil mein abhi ye gaana nahi mila. Koi aur search karke dekho.</div>}</section>
