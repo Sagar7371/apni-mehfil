@@ -1,0 +1,79 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Activity, ArrowRight, AudioLines, ChevronDown, CircleHelp, Disc3, Headphones, Heart, Home, Library, ListMusic, Menu, Mic2, MoreHorizontal, Music2, Pause, Play, Plus, Radio, Search, SkipBack, SkipForward, Sparkles, Volume2, X } from 'lucide-react';
+import { moods, tracks } from './data/tracks';
+
+const navItems = [{ label: 'Mehfil', icon: Home }, { label: 'Explore', icon: Search }, { label: 'Your Library', icon: Library }, { label: 'Your playlists', icon: ListMusic }];
+const categories = ['Sab kuch', 'Hindi', 'Bhojpuri', '80s', '90s', '2000s', 'Latest'];
+
+function App() {
+  const [activeNav, setActiveNav] = useState('Mehfil');
+  const [activeCategory, setActiveCategory] = useState('Sab kuch');
+  const [query, setQuery] = useState('');
+  const [current, setCurrent] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const [liked, setLiked] = useState([]);
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const audioRef = useRef(null);
+
+  const visibleTracks = useMemo(() => tracks.filter(t => {
+    const matchesQuery = (t.title + t.artist + t.language + t.era + t.mood).toLowerCase().includes(query.toLowerCase());
+    const matchesCategory = activeCategory === 'Sab kuch' || t.language === activeCategory || t.era.toLowerCase().includes(activeCategory.toLowerCase());
+    return matchesQuery && matchesCategory;
+  }), [query, activeCategory]);
+
+  useEffect(() => {
+    if (!audioRef.current || !current?.audioUrl) return;
+    audioRef.current.src = current.audioUrl;
+    if (playing) audioRef.current.play().catch(() => setPlaying(false));
+  }, [current, playing]);
+
+  const playTrack = (track) => {
+    if (!track.audioUrl) { setCurrent(track); setPlaying(false); return; }
+    setCurrent(track); setPlaying(true);
+  };
+  const togglePlay = () => {
+    if (!current) { playTrack(tracks[0]); return; }
+    if (!current.audioUrl) { setPlaying(false); return; }
+    setPlaying(v => !v);
+  };
+  const playNext = (direction = 1) => {
+    const list = visibleTracks.length ? visibleTracks : tracks;
+    const index = list.findIndex(t => t.id === current?.id);
+    playTrack(list[(index + direction + list.length) % list.length]);
+  };
+  const toggleLike = id => setLiked(v => v.includes(id) ? v.filter(x => x !== id) : [...v, id]);
+
+  return <div className="app-shell">
+    <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}>
+      <div className="brand"><div className="brand-mark"><AudioLines size={21}/></div><div><strong>अपनी महफ़िल</strong><span>APNI MEHFIL</span></div><button className="icon-btn mobile-close" onClick={() => setMobileMenu(false)}><X size={18}/></button></div>
+      <div className="side-label">YOUR SPACE</div>
+      <nav>{navItems.map(({label, icon: Icon}) => <button key={label} className={`nav-link ${activeNav === label ? 'active' : ''}`} onClick={() => {setActiveNav(label); setMobileMenu(false);}}><Icon size={18}/>{label}</button>)}</nav>
+      <div className="side-divider"/>
+      <div className="side-label">YOUR MOODS</div>
+      {moods.map(m => <button key={m.name} className="mood-nav" onClick={() => {setQuery(m.name === 'Ishq' ? 'Romantic' : m.name === 'Dard' ? 'Sad' : m.name); setActiveNav('Explore');}}><span>{m.emoji}</span>{m.name}</button>)}
+      <div className="sidebar-bottom"><div className="mini-note"><Sparkles size={16}/><p><b>Har gaane ki apni kahaani.</b><br/>Aaj apni wali suno.</p></div><span className="sidebar-foot">MADE FOR MUSIC LOVERS · INDIA</span></div>
+    </aside>
+
+    <main className="main-area">
+      <header className="topbar"><button className="icon-btn menu-toggle" onClick={() => setMobileMenu(true)}><Menu/></button><div className="breadcrumbs">APNI MEHFIL <span>/</span> {activeNav.toUpperCase()}</div><div className="top-actions"><label className="search-box"><Search size={17}/><input value={query} onChange={e => {setQuery(e.target.value); setActiveNav('Explore');}} placeholder="Gaana, artist ya mood dhoondo..."/><kbd>⌘ K</kbd></label><button className="avatar">S</button></div></header>
+
+      <div className="content">
+        <section className="welcome-row"><div><div className="eyebrow"><span className="live-dot"/> A PLACE FOR EVERY KIND OF FEELING</div><h1>Har mood ki<br/><em>apni mehfil.</em></h1><p className="intro">Kabhi purani yaadon mein, kabhi naye gaanon ke saath.<br className="desktop-break"/> Aaj dil kya sunna chahta hai?</p></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-disc"><Disc3 size={112} strokeWidth={0.8}/><span/></div><div className="hero-tag tag-one">✦ 90s ki yaadein</div><div className="hero-tag tag-two">♫ Bhojpuri beats</div><div className="hero-tag tag-three">♡ Dil se</div></div></section>
+
+        <section className="section mood-section"><div className="section-heading"><div><span className="eyebrow">FOLLOW YOUR FEELING</span><h2>Aaj ka mood kya hai?</h2></div><button className="text-link" onClick={() => setActiveNav('Explore')}>Explore all <ArrowRight size={15}/></button></div><div className="mood-grid">{moods.map(m => <button key={m.name} className={`mood-card ${m.color}`} onClick={() => {setQuery(m.name);setActiveNav('Explore');}}><span className="mood-emoji">{m.emoji}</span><b>{m.name}</b><small>{m.note}</small><ArrowRight className="mood-arrow" size={16}/></button>)}</div></section>
+
+        <section className="section"><div className="section-heading"><div><span className="eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Har daur, har zubaan.</h2></div><span className="section-count">{visibleTracks.length} TRACKS</span></div><div className="chip-row">{categories.map(c => <button key={c} className={`chip ${activeCategory === c ? 'selected' : ''}`} onClick={() => setActiveCategory(c)}>{c}</button>)}</div><div className="track-grid">{visibleTracks.map((track, i) => <article className="track-card" key={track.id}><button className="cover-wrap" onClick={() => playTrack(track)}><img src={track.cover} alt="Album artwork" loading="lazy"/><span className="cover-play"><Play size={19} fill="currentColor"/></span></button><div className="track-meta"><div><b>{track.title}</b><span>{track.artist}</span></div><button className={`like-btn ${liked.includes(track.id) ? 'liked' : ''}`} onClick={() => toggleLike(track.id)} aria-label="Like song"><Heart size={17} fill={liked.includes(track.id) ? 'currentColor' : 'none'}/></button></div><div className="track-tags"><span>{track.era}</span><span>{track.language}</span></div></article>)}</div>{visibleTracks.length === 0 && <div className="empty-state">Is mehfil mein abhi ye gaana nahi mila. Koi aur search karke dekho.</div>}</section>
+
+        <section className="quote-banner"><div className="quote-icon">“</div><div><span className="eyebrow">MEHFIL KI BAAT</span><h2>Gaane sirf sune nahi jaate,<br/><em>mehsoos kiye jaate hain.</em></h2></div><div className="quote-wave"><AudioLines size={62}/></div></section>
+        <footer><span>© 2026 APNI MEHFIL</span><span>Har mood, har daur, har zubaan.</span><span>Made with ♡ in India</span></footer>
+      </div>
+    </main>
+
+    <aside className="right-rail"><div className="rail-top"><span className="eyebrow">YOUR MEHFIL, LIVE</span><div className="listener-card"><div className="listener-icon"><Radio size={19}/></div><div><strong>Music, without the noise.</strong><span>Ad-free player for authorized tracks</span></div></div></div><div className="rail-section"><div className="rail-heading"><span>THIS WEEK'S PICKS</span><MoreHorizontal size={18}/></div>{tracks.slice(0,4).map((t,i)=><button className="rail-track" key={t.id} onClick={() => playTrack(t)}><img src={t.cover} alt=""/><span><b>{t.title}</b><small>{t.era}</small></span><span className="rail-number">0{i+1}</span></button>)}</div><div className="rail-card"><div className="rail-card-art"><Headphones size={35}/><span>♪</span></div><span className="eyebrow">A SMALL REMINDER</span><h3>Good music.<br/>Good company.</h3><p>Apni mehfil mein aapka swagat hai.</p></div><div className="rail-footer"><span><Activity size={14}/> DEMO EXPERIENCE</span><span><CircleHelp size={14}/> Music rights matter</span></div></aside>
+
+    <div className="player-bar"><div className="now-playing">{current ? <img src={current.cover} alt=""/> : <div className="player-placeholder"><Music2 size={19}/></div>}<div><b>{current?.title || 'Apni Mehfil Radio'}</b><span>{current?.artist || 'Choose a track to begin'}</span></div><button className={`like-btn ${current && liked.includes(current.id) ? 'liked' : ''}`} onClick={() => current && toggleLike(current.id)}><Heart size={17} fill={current && liked.includes(current.id) ? 'currentColor' : 'none'}/></button></div><div className="player-controls"><div className="control-buttons"><button onClick={() => playNext(-1)} aria-label="Previous"><SkipBack size={18}/></button><button className="main-play" onClick={togglePlay} aria-label="Play or pause">{playing ? <Pause size={18} fill="currentColor"/> : <Play size={18} fill="currentColor"/>}</button><button onClick={() => playNext(1)} aria-label="Next"><SkipForward size={18}/></button></div><div className="progress-row"><span>0:00</span><div className="progress-track"><span/></div><span>—:—</span></div></div><div className="player-volume"><AudioLines size={17}/><span>Local demo player</span><Volume2 size={18}/></div></div>
+    <audio ref={audioRef} onEnded={() => playNext(1)} />
+  </div>;
+}
+
+export default App;
