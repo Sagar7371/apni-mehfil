@@ -54,3 +54,16 @@
 .youtube-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .youtube-note{font-size:8px;color:#847989;margin:10px 2px 0}
 @media(max-width:520px){.youtube-playlist-card{padding:12px}.youtube-playlist-heading{align-items:flex-start;flex-direction:column}.youtube-playlist-heading a{font-size:9px}}
+
+/* Compact playlist link card - no video embed */
+.audio-playlist-card{margin-top:18px;padding:18px;border:1px solid #44364a;border-radius:14px;background:linear-gradient(120deg,#241d2b,#1b1720)}
+.audio-playlist-card .youtube-playlist-heading h3{font:600 18px 'Playfair Display',serif;margin:6px 0}
+.audio-playlist-card .youtube-playlist-heading p{max-width:520px;color:#9f93a4;font-size:10px;line-height:1.6;margin:0}
+.audio-playlist-card .youtube-playlist-heading>a{color:#dfb981;font-size:10px;white-space:nowrap;text-decoration:none}
+.audio-playlist-visual{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px;border:1px solid #3b3041;border-radius:11px;background:#17131c}
+.audio-playlist-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:10px;background:#3a2b42;color:#dfb981}
+.audio-playlist-visual>div:nth-child(2){display:grid;gap:4px;flex:1}
+.audio-playlist-visual strong{font-size:11px;color:#eee4ed}
+.audio-playlist-visual span{font-size:9px;color:#8e8394}
+.audio-playlist-visual>a{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#dfb981;color:#211923}
+@media(max-width:520px){.audio-playlist-card .youtube-playlist-heading{display:grid;gap:12px}.audio-playlist-visual span{line-height:1.4}}
