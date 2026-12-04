@@ -72,7 +72,7 @@ function App() {
           <div className="youtube-playlist-card">
             <div className="youtube-playlist-heading">
               <div><span className="eyebrow">FROM YOUTUBE</span><h3>Your shared music mix</h3><p>Shared public YouTube mix · Open inside Apni Mehfil</p></div>
-              <a href="https://youtube.com/playlist?list=RDMCT6X4V5oLA&playnext=1" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+              <a href="https://youtube.com/playlist?list=RDMCT6X4V5oLA&playnext=1&si=zT1qN9td5nE0xMr9" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
             </div>
             <div className="youtube-frame-wrap">
               <iframe
