@@ -13,6 +13,7 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [liked, setLiked] = useState([]);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [playlistOpen, setPlaylistOpen] = useState(false);
   const audioRef = useRef(null);
 
   const visibleTracks = useMemo(() => tracks.filter(t => {
@@ -76,9 +77,18 @@ function App() {
             <div className="audio-playlist-visual">
               <div className="audio-playlist-icon"><AudioLines size={30}/></div>
               <div><strong>New Jukebox 2026 · Bhojpuri Hits</strong><span>Your shared YouTube playlist</span></div>
-              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=gYjgzEpn9Kh68rde" target="_blank" rel="noopener noreferrer" aria-label="Play YouTube playlist"><Play size={20} fill="currentColor"/></a>
+              <button type="button" onClick={() => setPlaylistOpen(true)} aria-label="Play YouTube playlist"><Play size={20} fill="currentColor"/></button>
             </div>
           </div>
+          {playlistOpen && <div role="dialog" aria-modal="true" aria-label="YouTube playlist player" onClick={() => setPlaylistOpen(false)} style={{position:'fixed', inset:0, zIndex:1000, background:'rgba(8,6,12,.88)', display:'grid', placeItems:'center', padding:'20px'}}>
+            <div onClick={e => e.stopPropagation()} style={{width:'min(900px, 100%)', background:'#1d1724', border:'1px solid rgba(255,255,255,.12)', borderRadius:'18px', padding:'16px', boxShadow:'0 24px 80px rgba(0,0,0,.55)'}}>
+              <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px', marginBottom:'12px'}}>
+                <div><span className="eyebrow">NOW PLAYING</span><h3 style={{margin:'4px 0 0'}}>Your YouTube playlist</h3></div>
+                <button type="button" className="icon-btn" onClick={() => setPlaylistOpen(false)} aria-label="Close player"><X size={20}/></button>
+              </div>
+              <iframe title="Apni Mehfil playlist player" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLUwTl281uD8w" width="100%" height="420" style={{display:'block', width:'100%', border:0, borderRadius:'12px', background:'#100d14'}} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            </div>
+          </div>}
           <div className="hub-footnote">Choose Hindi, Bhojpuri, 80s, 90s, latest hits and more from the genre bar.</div>
         </section>
         <section className="section mood-section"><div className="section-heading"><div><span className="eyebrow">FOLLOW YOUR FEELING</span><h2>Aaj ka mood kya hai?</h2></div><button className="text-link" onClick={() => setActiveNav('Explore')}>Explore all <ArrowRight size={15}/></button></div><div className="mood-grid">{moods.map(m => <button key={m.name} className={`mood-card ${m.color}`} onClick={() => {setQuery(m.name);setActiveNav('Explore');}}><span className="mood-emoji">{m.emoji}</span><b>{m.name}</b><small>{m.note}</small><ArrowRight className="mood-arrow" size={16}/></button>)}</div></section>
