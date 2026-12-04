@@ -71,13 +71,20 @@ function App() {
           </div>
           <div className="youtube-playlist-card audio-playlist-card">
             <div className="youtube-playlist-heading">
-              <div><span className="eyebrow">YOUR SHARED PLAYLIST</span><h3>Listen to your music mix</h3><p>Open your public playlist on YouTube. Apni Mehfil keeps its own audio player ready for direct audio tracks.</p></div>
-              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=gYjgzEpn9Kh68rde" target="_blank" rel="noreferrer">Open Playlist ↗</a>
+              <div><span className="eyebrow">YOUR SHARED PLAYLIST</span><h3>Listen to your music mix</h3><p>Your YouTube playlist is embedded here. Choose any song from the playlist and play it without leaving Apni Mehfil.</p></div>
+              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=gYjgzEpn9Kh68rde" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
             </div>
-            <div className="audio-playlist-visual">
-              <div className="audio-playlist-icon"><AudioLines size={30}/></div>
-              <div><strong>Audio experience</strong><span>No video preview embedded on this page</span></div>
-              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=gYjgzEpn9Kh68rde" target="_blank" rel="noreferrer" aria-label="Open public YouTube playlist"><Play size={18} fill="currentColor"/></a>
+            <div className="youtube-embed-wrap" style={{width: '100%', overflow: 'hidden', borderRadius: '16px', background: '#120f18'}}>
+              <iframe
+                title="Apni Mehfil YouTube playlist"
+                src="https://www.youtube-nocookie.com/embed/videoseries?list=PLUwTl281uD8w"
+                width="100%"
+                height="240"
+                style={{display: 'block', width: '100%', border: 0}}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
           <div className="hub-footnote">Choose Hindi, Bhojpuri, 80s, 90s, latest hits and more from the genre bar.</div>
