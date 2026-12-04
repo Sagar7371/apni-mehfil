@@ -77,7 +77,7 @@ function App() {
             <div className="audio-playlist-visual">
               <div className="audio-playlist-icon"><AudioLines size={30}/></div>
               <div><strong>New Jukebox 2026 · Bhojpuri Hits</strong><span>Your shared YouTube playlist</span></div>
-              <button type="button" onClick={() => setPlaylistOpen(true)} aria-label="Play YouTube playlist"><Play size={20} fill="currentColor"/></button>
+              <button type="button" className="playlist-play-button" onClick={() => setPlaylistOpen(true)} aria-label="Play YouTube playlist"><Play size={20} fill="currentColor"/><span>PLAY</span></button>
             </div>
           </div>
           {playlistOpen && <div role="dialog" aria-modal="true" aria-label="YouTube playlist player" onClick={() => setPlaylistOpen(false)} style={{position:'fixed', inset:0, zIndex:1000, background:'rgba(8,6,12,.88)', display:'grid', placeItems:'center', padding:'20px'}}>
