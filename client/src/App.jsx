@@ -69,21 +69,16 @@ function App() {
             <div className="center-track-info"><span className="eyebrow">{current ? 'NOW SELECTED' : 'YOUR MUSIC PLAYER'}</span><h3>{current?.title || 'Apni Mehfil Radio'}</h3><p>{current?.artist || 'Choose a song and let the music begin'}</p><div className="center-track-tags"><span>{current?.language || activeCategory}</span><span>{current?.era || 'All moods · All eras'}</span></div></div>
             <div className="center-player-actions"><button className="center-play-btn" onClick={togglePlay} aria-label={playing ? 'Pause music' : 'Play music'}>{playing ? <Pause size={23} fill="currentColor"/> : <Play size={23} fill="currentColor"/>}</button><span>{playing ? 'PLAYING' : current && !current.audioUrl ? 'PREVIEW ONLY' : 'PRESS PLAY'}</span></div>
           </div>
-          <div className="youtube-playlist-card">
+          <div className="youtube-playlist-card audio-playlist-card">
             <div className="youtube-playlist-heading">
-              <div><span className="eyebrow">FROM YOUTUBE</span><h3>Your shared music mix</h3><p>Shared public YouTube mix · Open inside Apni Mehfil</p></div>
-              <a href="https://youtube.com/playlist?list=RDMCT6X4V5oLA&playnext=1&si=zT1qN9td5nE0xMr9" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+              <div><span className="eyebrow">YOUR SHARED PLAYLIST</span><h3>Listen to your music mix</h3><p>Open your public playlist on YouTube. Apni Mehfil keeps its own audio player ready for direct audio tracks.</p></div>
+              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=0mqJyeknha69Tq31" target="_blank" rel="noreferrer">Open Playlist ↗</a>
             </div>
-            <div className="youtube-frame-wrap">
-              <iframe
-                src="https://www.youtube.com/embed/videoseries?list=RDMCT6X4V5oLA"
-                title="Apni Mehfil YouTube music mix"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+            <div className="audio-playlist-visual">
+              <div className="audio-playlist-icon"><AudioLines size={30}/></div>
+              <div><strong>Audio experience</strong><span>No video preview embedded on this page</span></div>
+              <a href="https://youtube.com/playlist?list=PLUwTl281uD8w&si=0mqJyeknha69Tq31" target="_blank" rel="noreferrer" aria-label="Open public YouTube playlist"><Play size={18} fill="currentColor"/></a>
             </div>
-            <p className="youtube-note">If YouTube does not allow this Mix to play in an embedded player, use “Open on YouTube”.</p>
           </div>
           <div className="hub-footnote">Choose Hindi, Bhojpuri, 80s, 90s, latest hits and more from the genre bar.</div>
         </section>
